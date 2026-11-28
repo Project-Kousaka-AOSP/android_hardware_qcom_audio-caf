@@ -26,6 +26,21 @@
 #include <tinycompress/tinycompress.h>
 
 #include <audio_route/audio_route.h>
+
+/* AOSP KitKat exposes path application and mixer update separately. */
+static inline int audio_route_apply_and_update_path(struct audio_route *ar,
+                                                    const char *name)
+{
+    int ret = audio_route_apply_path(ar, name);
+    return ret ? ret : audio_route_update_mixer(ar);
+}
+
+static inline int audio_route_reset_and_update_path(struct audio_route *ar,
+                                                    const char *name)
+{
+    int ret = audio_route_reset_path(ar, name);
+    return ret ? ret : audio_route_update_mixer(ar);
+}
 #include "voice.h"
 
 #define VISUALIZER_LIBRARY_PATH "/system/lib/soundfx/libqcomvisualizer.so"
